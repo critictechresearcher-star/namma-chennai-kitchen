@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namma Chennai Kitchen — Morning Tiffin, Non-Veg Gravies &amp; Special Combos</title>
+  <meta name="description" content="Authentic Chennai morning tiffin from 7:00 AM to 11:00 AM, slow-simmered Aatukaal Paaya, Kari Dosai, Meen Kozhambu, and special combos across Vadapalani, Alandur, Madipakkam, and Maduravoyal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Reusable Brand Emblem Definition -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="nck-logo" viewBox="0 0 240 66">
+        <path d="M88 15 L120 4 L152 15" fill="#FFE800" stroke="#141414" stroke-width="2.6" stroke-linejoin="round" />
+        <line x1="94" y1="15" x2="120" y2="7" stroke="#C41E24" stroke-width="1.2" />
+        <line x1="146" y1="15" x2="120" y2="7" stroke="#C41E24" stroke-width="1.2" />
+        <text x="120" y="15.5" text-anchor="middle" fill="#C41E24" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="10.5" letter-spacing="1.4">NAMMA</text>
+        <rect x="4" y="17" width="232" height="36" fill="#FFE800" stroke="#141414" stroke-width="3" />
+        <rect x="8.5" y="21.5" width="223" height="27" fill="none" stroke="#141414" stroke-width="1.2" />
+        <text x="64" y="42.5" text-anchor="middle" fill="#111111" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="24" letter-spacing="0.8">CHENNAI</text>
+        <g fill="#C41E24">
+          <rect x="118.5" y="25" width="3" height="19" rx="1.2" />
+          <circle cx="120" cy="24" r="2.2" />
+        </g>
+        <text x="176" y="42.5" text-anchor="middle" fill="#111111" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="24" letter-spacing="0.8">KITCHEN</text>
+        <g fill="#C41E24">
+          <circle cx="111" cy="59.5" r="2" />
+          <polygon points="120,57 123,60 120,63 117,60" />
+          <circle cx="129" cy="59.5" r="2" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Sticky Navigation -->
+  <header class="site-nav" id="site-nav">
+    <div class="container site-nav__inner">
+      <a href="#top" class="brand-link" aria-label="Namma Chennai Kitchen Home">
+        <svg class="brand-svg" viewBox="0 0 240 66" role="img" aria-label="Namma Chennai Kitchen">
+          <use href="#nck-logo"></use>
+        </svg>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#combos">Combos</a>
+        <a href="#menu">Full Menu</a>
+        <a href="#catering">Bulk Orders</a>
+        <a href="#outlets">Outlets</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="tiffin-pill">
+          <span class="tiffin-pill__dot" aria-hidden="true"></span>
+          <span>07 AM – 11 AM Tiffin</span>
+        </div>
+
+        <button type="button" class="bag-trigger" id="open-bag-btn" aria-controls="bag-drawer" aria-expanded="false">
+          <span>Order Bag</span>
+          <span class="bag-trigger__count" id="nav-bag-count">0</span>
+          <span class="bag-trigger__total" id="nav-bag-total">₹0.00</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#combos">Special Combos</a>
+      <a href="#menu">Full Menu (37 Items)</a>
+      <a href="#catering">Bulk Orders &amp; Catering</a>
+      <a href="#outlets">Chennai Outlets</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Split Hero -->
+    <section class="wavy-split" aria-label="Introduction">
+      <div class="hero-left">
+        <div class="hero-left__inner">
+          <div class="hero-board-top">
+            <svg width="168" height="46" viewBox="0 0 240 66" role="img" aria-label="Namma Chennai Kitchen Emblem">
+              <use href="#nck-logo"></use>
+            </svg>
+            <div class="our-menu-lockup" aria-label="Our Menu">
+              <span class="our-word">OUR</span>
+              <span class="menu-badge"><span>MENU</span></span>
+            </div>
+          </div>
+
+          <div class="hero-kicker">
+            <span class="fssai fssai--sm" aria-hidden="true"></span>
+            <span class="fssai fssai--nonveg fssai--sm" aria-hidden="true"></span>
+            <span>Break Fast (07 AM To 11 AM) &bull; Veg &amp; Non-Veg</span>
+          </div>
+
+          <h1 class="hero-title">Morning Tiffin &amp; Slow-Simmered Gravies, Served Hot From 7 AM.</h1>
+
+          <p class="hero-copy">
+            Freshly steamed idly, crisp ghee roast, cast-iron chicken and mutton kari dosai, and overnight-simmered aatukaal paaya. Prepared in small batches every morning across Vadapalani, Alandur, Madipakkam, and Maduravoyal.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn--chilli">Explore Full Menu</a>
+            <a href="#combos" class="btn btn--outline">View Spl Combos</a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <div class="hero-meta__val">07:00 AM</div>
+              <div class="hero-meta__lbl">First Tiffin Batch</div>
+            </div>
+            <div>
+              <div class="hero-meta__val">37 Items</div>
+              <div class="hero-meta__lbl">Tiffin, Gravies &amp; Combos</div>
+            </div>
+            <div>
+              <div class="hero-meta__val">4 Outlets</div>
+              <div class="hero-meta__lbl">Across Chennai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <svg class="wavy-divider" viewBox="0 0 58 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L42,0 C18,52 54,104 28,156 C8,208 52,258 26,312 C6,366 54,418 28,472 C10,524 48,564 34,600 L0,600 Z" fill="#FFE800" />
+        </svg>
+
+        <div class="plate-cluster">
+          <figure class="plate-card" style="transition-delay: 40ms">
+            <div class="plate-card__frame">
+              <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=420&q=80" alt="Steamed Idly and Vada with Sambar" loading="eager" />
+            </div>
+            <figcaption>
+              <div class="plate-card__name">Idly &amp; Vada</div>
+              <div class="plate-card__price">₹35.00 / ₹15.00</div>
+            </figcaption>
+          </figure>
+
+          <figure class="plate-card" style="transition-delay: 140ms">
+            <div class="plate-card__frame">
+              <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=420&q=80" alt="Crispy Golden Ghee Roast Dosai" loading="eager" />
+            </div>
+            <figcaption>
+              <div class="plate-card__name">Ghee Roast</div>
+              <div class="plate-card__price">₹90.00</div>
+            </figcaption>
+          </figure>
+
+          <figure class="plate-card" style="transition-delay: 240ms">
+            <div class="plate-card__frame">
+              <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=420&q=80" alt="Slow-simmered Mutton and Chicken Gravy" loading="eager" />
+            </div>
+            <figcaption>
+              <div class="plate-card__name">Aatukaal Paaya</div>
+              <div class="plate-card__price">₹220.00</div>
+            </figcaption>
+          </figure>
+
+          <figure class="plate-card" style="transition-delay: 340ms">
+            <div class="plate-card__frame">
+              <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=420&q=80" alt="Flaky Parotta with Kozhambu" loading="eager" />
+            </div>
+            <figcaption>
+              <div class="plate-card__name">Parotta Paaya</div>
+              <div class="plate-card__price">₹150.00</div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charcoal Kitchen Marquee Ticker -->
+    <div class="kitchen-ticker" aria-label="Kitchen Highlights">
+      <div class="kitchen-ticker__track">
+        <div class="kitchen-ticker__group">
+          <span>Break Fast 07:00 AM – 11:00 AM</span><span class="ticker-sep"></span>
+          <span>Aappam Aatukaal Paaya ₹150.00</span><span class="ticker-sep"></span>
+          <span>Mutton Kari Dosai ₹180.00</span><span class="ticker-sep"></span>
+          <span>Idli Meen Kozhambu ₹130.00</span><span class="ticker-sep"></span>
+          <span>Mutton Nalli Curry ₹260.00</span><span class="ticker-sep"></span>
+          <span>Dedicated Veg &amp; Non-Veg Griddles</span><span class="ticker-sep"></span>
+        </div>
+        <div class="kitchen-ticker__group" aria-hidden="true">
+          <span>Break Fast 07:00 AM – 11:00 AM</span><span class="ticker-sep"></span>
+          <span>Aappam Aatukaal Paaya ₹150.00</span><span class="ticker-sep"></span>
+          <span>Mutton Kari Dosai ₹180.00</span><span class="ticker-sep"></span>
+          <span>Idli Meen Kozhambu ₹130.00</span><span class="ticker-sep"></span>
+          <span>Mutton Nalli Curry ₹260.00</span><span class="ticker-sep"></span>
+          <span>Dedicated Veg &amp; Non-Veg Griddles</span><span class="ticker-sep"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature Morning Specials (Charcoal Band) -->
+    <section class="specials-band" id="combos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Counter Bestsellers</div>
+            <h2 class="section-title">Signature Morning Specials</h2>
+          </div>
+          <p style="margin:0; max-width:44ch; font-size:0.92rem; color:rgba(255,255,255,0.75);">
+            Our highest-moving morning combos and slow-cooked non-veg gravies, packed hot for takeaway or served straight from the kitchen.
+          </p>
+        </div>
+
+        <div class="specials-grid" id="specials-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Full Menu Board -->
+    <section class="menu-board" id="menu" aria-label="Complete Menu">
+      <div class="menu-board__hatch" aria-hidden="true"></div>
+
+      <div class="menu-board__layout">
+        <div class="menu-board__main">
+          <div class="menu-board__inner">
+            <div class="section-head" style="margin-bottom:1.25rem;">
+              <div>
+                <div class="section-eyebrow" style="color:var(--chilli);">37 Authentic Dishes</div>
+                <h2 class="section-title">Namma Chennai Kitchen Menu</h2>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.85rem; font-size:0.85rem; font-weight:600;">
+                <span style="display:inline-flex; align-items:center; gap:0.35rem;"><span class="fssai fssai--sm"></span> Veg</span>
+                <span style="display:inline-flex; align-items:center; gap:0.35rem;"><span class="fssai fssai--nonveg fssai--sm"></span> Non-Veg</span>
+              </div>
+            </div>
+
+            <!-- Sticky Filter Bar -->
+            <div class="filter-bar">
+              <div class="tabs-wrap" id="category-tabs" role="tablist">
+                <button type="button" class="tab-btn is-active" data-cat="all" role="tab" aria-selected="true">All (37)</button>
+                <button type="button" class="tab-btn" data-cat="breakfast" role="tab" aria-selected="false">Break Fast</button>
+                <button type="button" class="tab-btn" data-cat="gravies" role="tab" aria-selected="false">Gravies</button>
+                <button type="button" class="tab-btn" data-cat="combos" role="tab" aria-selected="false">Spl Combo</button>
+                <div class="tab-indicator" id="tab-indicator" aria-hidden="true"></div>
+              </div>
+
+              <div class="filter-controls">
+                <div class="diet-group" id="diet-group" role="group" aria-label="Dietary filter">
+                  <button type="button" class="diet-btn is-active" data-diet="all">All</button>
+                  <button type="button" class="diet-btn" data-diet="veg"><span class="fssai fssai--sm"></span> Veg</button>
+                  <button type="button" class="diet-btn" data-diet="nonveg"><span class="fssai fssai--nonveg fssai--sm"></span> Non-Veg</button>
+                </div>
+
+                <div class="search-box">
+                  <svg class="search-box__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="text" id="menu-search" placeholder="Search dish (e.g. Paaya, Dosai)..." aria-label="Search menu items" />
+                  <button type="button" class="search-box__clear" id="search-clear" aria-label="Clear search">&times;</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="menu-output"></div>
+          </div>
+        </div>
+
+        <!-- Desktop Right Wavy Charcoal Photo Strip -->
+        <aside class="menu-board__strip" aria-label="Featured Dish Photography">
+          <svg class="wavy-divider" viewBox="0 0 58 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 L42,0 C14,82 54,166 26,250 C6,334 52,418 24,502 C6,586 54,670 26,754 C10,838 48,920 32,1000 L0,1000 Z" fill="#FFE800" />
+          </svg>
+
+          <figure class="plate-card">
+            <div class="plate-card__frame">
+              <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=360&q=80" alt="Soft Idly and Crispy Vada" loading="lazy" />
+            </div>
+            <figcaption class="plate-card__name">Break Fast Tiffin</figcaption>
+          </figure>
+
+          <figure class="plate-card">
+            <div class="plate-card__frame">
+              <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=360&q=80" alt="Golden Dosai Roast" loading="lazy" />
+            </div>
+            <figcaption class="plate-card__name">Cast-Iron Dosai</figcaption>
+          </figure>
+
+          <figure class="plate-card">
+            <div class="plate-card__frame">
+              <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=360&q=80" alt="Chicken and Mutton Gravies" loading="lazy" />
+            </div>
+            <figcaption class="plate-card__name">Rich Gravies</figcaption>
+          </figure>
+
+          <figure class="plate-card">
+            <div class="plate-card__frame">
+              <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=360&q=80" alt="Special Morning Combos" loading="lazy" />
+            </div>
+            <figcaption class="plate-card__name">Spl Combos</figcaption>
+          </figure>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Bulk Tiffin & Chennai Outlets -->
+    <section class="catering-section" id="catering">
+      <div class="container catering-grid">
+        <div id="outlets">
+          <div class="section-eyebrow" style="color:var(--chilli);">Chennai Kitchens &amp; Standards</div>
+          <h2 class="section-title">Built for Morning Crowds &amp; Bulk Orders</h2>
+          <p style="margin:0.85rem 0 0; color:var(--ink-muted); max-width:54ch;">
+            From 7:00 AM family takeaways to 300-pack office breakfast deliveries, every branch runs dedicated vegetarian and non-vegetarian tawa stations with freshly ground spices.
+          </p>
+
+          <div class="outlets-list">
+            <article class="outlet-card">
+              <div class="outlet-card__name">Vadapalani</div>
+              <div class="outlet-card__meta">Arcot Road Main Counter<br />07:00 AM – 11:00 AM Tiffin</div>
+            </article>
+            <article class="outlet-card">
+              <div class="outlet-card__name">Alandur</div>
+              <div class="outlet-card__meta">Near Kathipara Junction<br />07:00 AM – 11:00 AM Tiffin</div>
+            </article>
+            <article class="outlet-card">
+              <div class="outlet-card__name">Madipakkam</div>
+              <div class="outlet-card__meta">Bazaar Main Road<br />07:00 AM – 11:00 AM Tiffin</div>
+            </article>
+            <article class="outlet-card">
+              <div class="outlet-card__name">Maduravoyal</div>
+              <div class="outlet-card__meta">Poonamallee High Road<br />07:00 AM – 11:00 AM Tiffin</div>
+            </article>
+          </div>
+        </div>
+
+        <div class="inquiry-card">
+          <div class="section-eyebrow" style="color:var(--spice);">Office Tiffin &amp; Event Pots</div>
+          <h3 class="section-title" style="font-size:1.9rem;">Bulk Order Inquiry</h3>
+
+          <form id="bulk-form" class="form-grid" novalidate>
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="bulk-name">Your Name *</label>
+                <input type="text" id="bulk-name" required placeholder="e.g. Vignesh R." />
+              </div>
+              <div class="field">
+                <label for="bulk-phone">Mobile Number *</label>
+                <input type="tel" id="bulk-phone" required placeholder="+91 98400 00000" />
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="bulk-outlet">Preferred Branch</label>
+                <select id="bulk-outlet">
+                  <option value="Vadapalani">Vadapalani</option>
+                  <option value="Alandur">Alandur</option>
+                  <option value="Madipakkam">Madipakkam</option>
+                  <option value="Maduravoyal">Maduravoyal</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bulk-count">Pack / Guest Count *</label>
+                <select id="bulk-count">
+                  <option value="25 – 50 Packs">25 – 50 Packs</option>
+                  <option value="50 – 150 Packs">50 – 150 Packs</option>
+                  <option value="150 – 300 Packs">150 – 300 Packs</option>
+                  <option value="300+ Event Counter">300+ Event Counter</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bulk-date">Required Date *</label>
+              <input type="date" id="bulk-date" required />
+            </div>
+
+            <div class="form-error" id="bulk-error"></div>
+
+            <button type="submit" class="btn btn--chilli" style="width:100%;">Request Bulk Quote</button>
+          </form>
+
+          <div class="booking-confirm" id="bulk-confirm">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <strong style="font-family:var(--font-display); font-size:1.1rem; text-transform:uppercase;">Inquiry Logged</strong>
+              <span id="bulk-ref" style="background:var(--charcoal); color:var(--yellow); padding:0.2rem 0.55rem; font-family:var(--font-display); font-weight:800;">NCK-0000</span>
+            </div>
+            <p id="bulk-summary" style="margin:0 0 0.85rem; font-size:0.9rem;"></p>
+            <button type="button" class="btn btn--outline" id="bulk-reset" style="padding:0.5rem 1rem; font-size:0.9rem;">New Inquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Charcoal Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <svg width="192" height="53" viewBox="0 0 240 66" role="img" aria-label="Namma Chennai Kitchen">
+            <use href="#nck-logo"></use>
+          </svg>
+          <p style="margin:0.85rem 0 0; font-size:0.88rem; max-width:34ch;">
+            Traditional Chennai morning tiffin, slow-cooked non-veg gravies, and special combos served hot from 7:00 AM daily.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Menu</h4>
+          <ul class="footer-links">
+            <li><a href="#menu">Break Fast (07 AM – 11 AM)</a></li>
+            <li><a href="#menu">Non-Veg &amp; Veg Gravies</a></li>
+            <li><a href="#combos">Special Combos</a></li>
+            <li><a href="#catering">Bulk Orders &amp; Catering</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Chennai Branches</h4>
+          <ul class="footer-links">
+            <li>Vadapalani — Arcot Road</li>
+            <li>Alandur — Kathipara</li>
+            <li>Madipakkam — Bazaar Main Rd</li>
+            <li>Maduravoyal — PH Road</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Service Hours</h4>
+          <ul class="footer-links">
+            <li>Morning Tiffin: 07:00 AM – 11:00 AM</li>
+            <li>Gravies &amp; Combos: 07:00 AM – 03:30 PM</li>
+            <li>Order Desk: +91 44 2600 0000</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Namma Chennai Kitchen. All rights reserved.</span>
+        <span>Chennai, Tamil Nadu</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Order Bag Drawer -->
+  <div class="bag-overlay" id="bag-overlay" aria-hidden="true">
+    <div class="bag-backdrop" id="bag-backdrop"></div>
+    <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-label="Order Bag">
+      <div class="bag-drawer__head">
+        <div>
+          <h2 style="margin:0; font-family:var(--font-display); font-size:1.5rem; text-transform:uppercase; line-height:1;">Your Order Bag</h2>
+          <span style="font-size:0.78rem; color:rgba(255,255,255,0.75);">Direct WhatsApp Counter Order</span>
+        </div>
+        <button type="button" class="bag-drawer__close" id="close-bag-btn" aria-label="Close Order Bag">&times;</button>
+      </div>
+
+      <div class="bag-drawer__controls">
+        <div class="mode-switch" id="mode-switch">
+          <button type="button" class="is-active" data-mode="pickup">Pickup</button>
+          <button type="button" data-mode="delivery">Delivery</button>
+        </div>
+
+        <select id="bag-outlet" aria-label="Select Outlet" style="width:100%; padding:0.45rem 0.65rem; background:var(--white); border:2px solid var(--charcoal); font-size:0.88rem; font-weight:600;">
+          <option value="Vadapalani">Outlet: Vadapalani</option>
+          <option value="Alandur">Outlet: Alandur</option>
+          <option value="Madipakkam">Outlet: Madipakkam</option>
+          <option value="Maduravoyal">Outlet: Maduravoyal</option>
+        </select>
+      </div>
+
+      <div class="bag-drawer__body" id="bag-items"></div>
+
+      <div class="bag-drawer__foot">
+        <div class="bag-summary-row">
+          <span>Item Subtotal</span>
+          <span class="price-num" id="bag-subtotal">₹0.00</span>
+        </div>
+        <div class="bag-summary-row" id="bag-pack-row">
+          <span>Packing Charges</span>
+          <span class="price-num" id="bag-pack">₹20.00</span>
+        </div>
+        <div class="bag-summary-row bag-summary-row--total">
+          <span>Grand Total</span>
+          <span class="price-num" id="bag-total" style="color:var(--chilli);">₹0.00</span>
+        </div>
+
+        <div class="bag-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--chilli" id="wa-order-btn" style="padding:0.75rem 1rem; font-size:0.98rem;">Order on WhatsApp</a>
+          <button type="button" class="btn btn--outline" id="copy-order-btn" style="padding:0.75rem 0.9rem; font-size:0.92rem;">Copy</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="menu-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
