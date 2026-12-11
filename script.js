@@ -41,6 +41,8 @@
     modeSwitch: document.getElementById('mode-switch'),
     waOrderBtn: document.getElementById('wa-order-btn'),
     copyOrderBtn: document.getElementById('copy-order-btn'),
+    waReturnNote: document.getElementById('wa-return-note'),
+    clearBagBtn: document.getElementById('clear-bag-btn'),
     toast: document.getElementById('toast'),
     bulkForm: document.getElementById('bulk-form'),
     bulkError: document.getElementById('bulk-error'),
@@ -49,7 +51,41 @@
     bulkSummary: document.getElementById('bulk-summary'),
     bulkReset: document.getElementById('bulk-reset')
   };
+const STORAGE_KEY = 'nck_order_state_v1';
 
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        bag: Array.from(state.bag.entries()),
+        mode: state.mode,
+        outlet: els.bagOutlet.value
+      }));
+    } catch (_) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (Array.isArray(saved.bag)) {
+        saved.bag.forEach(([id, qty]) => {
+          if (MENU.some(m => m.id === Number(id)) && Number(qty) > 0) {
+            state.bag.set(Number(id), Number(qty));
+          }
+        });
+      }
+      if (saved.mode === 'pickup' || saved.mode === 'delivery') {
+        state.mode = saved.mode;
+        els.modeSwitch.querySelectorAll('button').forEach(b => {
+          b.classList.toggle('is-active', b.dataset.mode === state.mode);
+        });
+      }
+      if (saved.outlet) {
+        els.bagOutlet.value = saved.outlet;
+      }
+    } catch (_) {}
+  }
   let toastTimer = null;
 
   function fmtPrice(n) {
@@ -237,11 +273,17 @@
           <p style="margin:0.4rem 0 0; font-size:0.88rem; color:var(--ink-muted);">Add dishes from Break Fast, Gravies, or Spl Combo to start an order.</p>
         </div>
       `;
+      els.copyOrderBtn.disabled = true;
+      els.clearBagBtn.classList.remove('is-shown');
+      els.waReturnNote.classList.remove('is-shown');
       els.bagPackRow.style.display = 'none';
       els.waOrderBtn.style.pointerEvents = 'none';
       els.waOrderBtn.style.opacity = '0.45';
       els.copyOrderBtn.disabled = true;
     } else {
+      // Inside else block (around line 262):
+      els.copyOrderBtn.disabled = false;
+      els.clearBagBtn.classList.add('is-shown');
       const rows = [];
       state.bag.forEach((qty, id) => {
         const item = MENU.find(m => m.id === id);
@@ -384,23 +426,28 @@
     if (!btn) return;
     state.mode = btn.dataset.mode;
     els.modeSwitch.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === btn));
+    saveState();
     renderBag();
   });
 
-  els.bagOutlet.addEventListener('change', renderBag);
+  els.bagOutlet.addEventListener('change', () => {
+    saveState();
+    renderBag();
+  });
 
-  els.copyOrderBtn.addEventListener('click', () => {
-    const text = buildOrderText();
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    showToast('Order copied to clipboard');
+  els.waOrderBtn.addEventListener('click', () => {
+    if (!state.bag.size) return;
+    saveState();
+    els.waReturnNote.classList.add('is-shown');
+  });
+
+  els.clearBagBtn.addEventListener('click', () => {
+    state.bag.clear();
+    hideToast();
+    els.waReturnNote.classList.remove('is-shown');
+    saveState();
+    renderAll();
+    showToast('Bag cleared');
   });
 
   els.mobileToggle.addEventListener('click', () => {
@@ -455,7 +502,7 @@
       setBagOpen(false);
     }
   });
-
+loadState();
   renderAll();
   positionTabIndicator();
 })();
