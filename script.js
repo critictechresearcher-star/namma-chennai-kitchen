@@ -73,6 +73,10 @@
       </div>
     `;
   }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    els.toast.classList.remove('is-shown');
+  }
 
   function showToast(text) {
     els.toast.textContent = text;
@@ -94,16 +98,20 @@
     const next = (state.bag.get(id) || 0) + delta;
     if (next <= 0) {
       state.bag.delete(id);
+      hideToast();
     } else {
       state.bag.set(id, next);
       if (delta > 0) {
         bumpBagCount();
         showToast(`Added ${item.name}`);
+      } else {
+        hideToast();
       }
     }
+    saveState();
     renderAll();
   }
-
+  
   function computeTotals() {
     let count = 0;
     let subtotal = 0;
